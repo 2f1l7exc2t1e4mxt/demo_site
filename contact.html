@@ -47,15 +47,22 @@
         <p>検証用のフォームです。送信すると、氏名・電話番号・メールアドレスがData 360へ送られます。</p>
 
         <form id="contact-form" class="contact-form" novalidate>
+          <label for="customerType">顧客種別</label>
+          <select id="customerType" name="customerType" required>
+            <option value="">選択してください</option>
+            <option value="individual">個人</option>
+            <option value="corporate">法人</option>
+          </select>
+
           <label for="lastName">姓</label>
-          <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="鈴木" required />
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" required />
 
           <label for="firstName">名</label>
-          <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="太郎" required />
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" required />
 
           <label for="lastNameKana">姓（カナ）</label>
-          <input id="lastNameKana" name="lastNameKana" type="text" autocomplete="off" placeholder="スズキ" required />
-          
+          <input id="lastNameKana" name="lastNameKana" type="text" autocomplete="off" placeholder="ヤマダ" required />
+
           <label for="firstNameKana">名（カナ）</label>
           <input id="firstNameKana" name="firstNameKana" type="text" autocomplete="off" placeholder="タロウ" required />
 

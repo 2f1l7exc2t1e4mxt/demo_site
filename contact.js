@@ -43,6 +43,7 @@
           eventType: 'identity',
           firstName: p.firstName,
           lastName: p.lastName,
+          customerType: p.customerType,
           firstNameKana: p.firstNameKana,
           lastNameKana: p.lastNameKana,
           isAnonymous: IS_ANONYMOUS_FOR_KNOWN,
@@ -58,6 +59,7 @@
     e.preventDefault();
 
     var p = {
+      customerType: form.customerType.value,
       lastName: form.lastName.value.trim(),
       firstName: form.firstName.value.trim(),
       lastNameKana: toKatakana(form.lastNameKana.value),
@@ -66,7 +68,7 @@
       email: form.email.value.trim().toLowerCase(),
     };
 
-    if (!p.lastName || !p.firstName || !p.phoneNumber || !p.email) {
+    if (!p.customerType || !p.lastName || !p.firstName || !p.phoneNumber || !p.email) {
       result.textContent = 'すべての項目を入力してください。';
       return;
     }
