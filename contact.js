@@ -22,13 +22,16 @@
     return s;
   }
 
+  // カナを全角カタカナにそろえる（半角カナ→全角、ひらがな→カタカナ、空白除去）
   function toKatakana(raw) {
-    return raw.normalize('NFKC')
+    return raw
+      .normalize('NFKC')
       .replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); })
-      .replace(/[\s\u3000]/g, '');
+      .replace(/[\s　]/g, '');
   }
-
-  function isKatakana(s) { return /^[ァ-ヶー]+$/.test(s); }
+  function isKatakana(s) {
+    return /^[ァ-ヶー]+$/.test(s);
+  }
 
   function sendIdentityEvent(p) {
     var sdk = window.SalesforceInteractions;
@@ -65,6 +68,11 @@
 
     if (!p.lastName || !p.firstName || !p.phoneNumber || !p.email) {
       result.textContent = 'すべての項目を入力してください。';
+      return;
+    }
+
+    if (!isKatakana(p.lastNameKana) || !isKatakana(p.firstNameKana)) {
+      result.textContent = 'カナはカタカナ（またはひらがな）で入力してください。';
       return;
     }
 
