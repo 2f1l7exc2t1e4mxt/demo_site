@@ -48,10 +48,16 @@
 
         <form id="contact-form" class="contact-form" novalidate>
           <label for="lastName">姓</label>
-          <input id="lastName" name="lastName" type="text" autocomplete="family-name" required />
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" placeholder="鈴木" required />
 
           <label for="firstName">名</label>
-          <input id="firstName" name="firstName" type="text" autocomplete="given-name" required />
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" placeholder="太郎" required />
+
+          <label for="lastNameKana">姓（カナ）</label>
+          <input id="lastNameKana" name="lastNameKana" type="text" autocomplete="off" placeholder="スズキ" required />
+          
+          <label for="firstNameKana">名（カナ）</label>
+          <input id="firstNameKana" name="firstNameKana" type="text" autocomplete="off" placeholder="タロウ" required />
 
           <label for="phone">電話番号</label>
           <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="090-1234-5678" required />
