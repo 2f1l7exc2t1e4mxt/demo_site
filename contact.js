@@ -22,6 +22,14 @@
     return s;
   }
 
+  function toKatakana(raw) {
+    return raw.normalize('NFKC')
+      .replace(/[ぁ-ゖ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); })
+      .replace(/[\s\u3000]/g, '');
+  }
+
+  function isKatakana(s) { return /^[ァ-ヶー]+$/.test(s); }
+
   function sendIdentityEvent(p) {
     var sdk = window.SalesforceInteractions;
     if (!sdk || typeof sdk.sendEvent !== 'function') return false;
@@ -32,6 +40,8 @@
           eventType: 'identity',
           firstName: p.firstName,
           lastName: p.lastName,
+          firstNameKana: p.firstNameKana,
+          lastNameKana: p.lastNameKana,
           isAnonymous: IS_ANONYMOUS_FOR_KNOWN,
           email: p.email,
           phoneNumber: p.phoneNumber,
@@ -47,6 +57,8 @@
     var p = {
       lastName: form.lastName.value.trim(),
       firstName: form.firstName.value.trim(),
+      lastNameKana: toKatakana(form.lastNameKana.value),
+      firstNameKana: toKatakana(form.firstNameKana.value),
       phoneNumber: toE164(form.phone.value.trim()),
       email: form.email.value.trim().toLowerCase(),
     };
